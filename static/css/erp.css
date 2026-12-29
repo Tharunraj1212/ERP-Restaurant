@@ -1,0 +1,22 @@
+.erp { --accent: #1f6f50; --line: #cfd8d3; max-width: 1100px; margin: auto; padding: 1rem; font-family: system-ui, sans-serif; }
+.erp .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.erp .card, .erp .panel { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+.erp .panel { max-width: 480px; }
+.erp input, .erp select, .erp textarea { padding: .5rem; max-width: 100%; box-sizing: border-box; }
+.erp .panel input:not([type=checkbox]), .erp .panel select, .erp .panel textarea { display: block; width: 100%; }
+.erp .btn { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: .55rem 1rem; text-decoration: none; cursor: pointer; }
+.erp .errorlist { color: #b42318; }
+.erp .btn.danger { background: #b42318; }
+.erp .filters, .erp .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.erp .chips span { border: 1px solid var(--line); border-radius: 6px; padding: .4rem .7rem; }
+.erp .s-available { border-left: 6px solid #238a4b; }
+.erp .s-occupied { border-left: 6px solid #c0392b; }
+.erp .s-reserved { border-left: 6px solid #d68a00; }
+.erp .s-cleaning { border-left: 6px solid #5b6ee1; }
+.erp .dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: #238a4b; }
+.erp .dot.nonveg { background: #a5281b; }
+.erp .scroll { overflow-x: auto; }
+.erp table { width: 100%; border-collapse: collapse; }
+.erp th, .erp td { padding: .6rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.erp .note { padding: .7rem; border-left: 4px solid var(--accent); }
+.erp .note.error { border-color: #b42318; }

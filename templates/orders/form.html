@@ -1,0 +1,3 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Create Order{% endblock %}{% block heading %}Create Order{% endblock %}
+{% block content %}<section class="panel"><h2>Order details</h2><form method="post">{% csrf_token %}{{ form.as_p }}<h3>Food items</h3>{{ formset.management_form }}{{ formset.non_form_errors }}{% for item_form in formset %}<div class="order-item-row">{{ item_form.as_p }}{% if item_form.DELETE %}<label>{{ item_form.DELETE }} Remove</label>{% endif %}</div>{% endfor %}<button class="btn btn-primary" type="submit">Create order & send to kitchen</button> <a class="btn" href="{% url 'orders:list' %}">Cancel</a></form></section>{% endblock %}

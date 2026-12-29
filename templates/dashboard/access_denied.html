@@ -1,0 +1,4 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block heading %}Access denied{% endblock %}
+{% block content %}<section class="content-card"><h3>You don't have permission to view this page.</h3><p class="card-description">If you think this is incorrect, contact your administrator.</p><a class="text-link" href="{% url 'dashboard:home' %}">Return to dashboard →</a></section>{% endblock %}

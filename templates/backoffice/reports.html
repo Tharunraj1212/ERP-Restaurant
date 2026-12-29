@@ -1,0 +1,10 @@
+{% extends "erp/base.html" %}
+{% block title %}Reports and analytics{% endblock %}{% block heading %}Reports and analytics{% endblock %}
+{% block erp %}
+<form class="filters"><select name="kind">{% for k in kinds %}<option value="{{ k }}"{% if k == kind %} selected{% endif %}>{{ k|title }}</option>{% endfor %}</select>
+<input type="date" name="from" value="{{ start|date:'Y-m-d' }}"><input type="date" name="to" value="{{ end|date:'Y-m-d' }}">
+<select name="group"><option value="day">Daily</option><option value="week"{% if group == "week" %} selected{% endif %}>Weekly</option><option value="month"{% if group == "month" %} selected{% endif %}>Monthly</option></select>
+<button class="btn">Show</button><button class="btn" name="format" value="xlsx">Excel</button><button class="btn" type="button" onclick="window.print()">PDF</button></form>
+{% for d, v, w in chart %}<div>{{ d }}: ₹{{ v }}<div style="background:#1f6f50;height:8px;width:{{ w }}%"></div></div>{% endfor %}
+<div style="overflow-x:auto"><table><thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% empty %}<tr><td>No data for these dates.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

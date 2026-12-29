@@ -1,0 +1,11 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sign in | Tharun Restaurant ERP</title><link rel="stylesheet" href="{% static 'css/style.css' %}"><style>.customer-entry{margin-top:26px;padding:18px;border:1px solid #dce5e0;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.customer-entry p{margin:5px 0 0;color:#66736e;font-size:13px}.customer-entry .primary-button{display:inline-block;text-decoration:none;padding:11px 14px;background:#176b4d;color:white;border-radius:8px;font-weight:700}</style></head>
+<body class="login-body"><main class="login-shell">
+<section class="login-brand"><div class="brand-mark">TR</div><p class="eyebrow">RESTAURANT OPERATIONS</p><h1>Everything in<br><span>one place.</span></h1><p class="muted">A single workspace for your restaurant team.</p><div class="login-footer">THARUN RESTAURANT ERP · STAFF PORTAL</div></section>
+<section class="login-panel"><div class="mobile-brand">THARUN <span>ERP</span></div><p class="eyebrow">WELCOME BACK</p><h2>Staff sign in</h2><p class="muted">Use the staff account provided by your administrator.</p>
+{% if form.errors %}<div class="alert">Username or password is incorrect. Please try again.</div>{% endif %}{% if next %}{% if user.is_authenticated %}<div class="alert">Your account does not have access to that page.</div>{% endif %}{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><label for="id_username">Username</label><input id="id_username" type="text" name="username" autocomplete="username" required autofocus><label for="id_password">Password</label><input id="id_password" type="password" name="password" autocomplete="current-password" required><button class="primary-button" type="submit">Sign in <span>→</span></button></form>
+<p class="login-note">Need an account? Contact your restaurant administrator.</p>
+<div class="customer-entry"><div><strong>Are you a customer?</strong><p>Reserve a table and pre-order food online.</p></div><a class="primary-button" href="{% url 'bookings:online' %}">Online booking →</a></div>
+</section></main></body></html>

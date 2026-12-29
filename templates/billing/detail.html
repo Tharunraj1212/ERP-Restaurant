@@ -1,0 +1,16 @@
+{% extends "erp/base.html" %}
+{% block title %}Bill{% endblock %}
+{% block heading %}Bill{% endblock %}
+{% block erp %}
+<h1>{{ bill.number }} <span class="status-pill">{{ bill.get_status_display }}</span></h1>
+<p>{{ bill.order.order_number }} · {% if bill.order.table %}Table {{ bill.order.table.number }}{% else %}Takeaway{% endif %}</p>
+<p class="actions"><a class="btn" href="{% url 'billing:invoice' bill.pk %}">Printable invoice</a><a class="btn" href="{% url 'billing:list' %}">All bills</a></p>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>{% for i in bill.order.items.all %}<tr><td class="wrap">{{ i.item_name }}</td><td>{{ i.quantity }}</td><td>{{ i.unit_price }}</td><td>{{ i.line_total|floatformat:2 }}</td></tr>{% endfor %}</tbody></table></div>
+<dl class="totals"><dt>Subtotal</dt><dd>₹{{ bill.subtotal }}</dd><dt>Discount</dt><dd>- ₹{{ bill.discount }}</dd><dt>Tax ({{ bill.tax_percent }}%)</dt><dd>₹{{ bill.tax }}</dd><dt><b>Total</b></dt><dd><b>₹{{ bill.total }}</b></dd><dt>Paid</dt><dd>₹{{ bill.paid }}</dd><dt>Balance</dt><dd>₹{{ bill.balance }}</dd></dl>
+{% if bill.status != "paid" %}<h2>Record payment</h2><form method="post" class="panel">{% csrf_token %}<input type="hidden" name="action" value="pay">{{ pay.as_p }}<button class="btn">Record payment</button></form>{% if not bill.paid %}<h2>Discount</h2><form method="post" class="panel">{% csrf_token %}<input type="hidden" name="action" value="discount">{{ disc.as_p }}<button class="btn">Apply discount</button></form>{% endif %}{% endif %}
+<h2>Payments</h2><div class="scroll"><table class="cards">
+<thead><tr><th>Receipt</th><th>Method</th><th>Reference</th><th>Amount</th><th>When</th></tr></thead><tbody>
+{% for p in bill.payments.all %}<tr><td data-label="Receipt"><span><a href="{% url 'billing:receipt' p.pk %}">{{ p.number }}</a></span></td><td data-label="Method"><span>{{ p.get_method_display }}</span></td><td data-label="Reference"><span>{{ p.reference|default:"-" }}</span></td><td data-label="Amount"><span>₹{{ p.amount }}</span></td><td data-label="When"><span>{{ p.created_at|date:"d M, H:i" }}</span></td></tr>
+{% empty %}<tr><td colspan="5">No payments yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

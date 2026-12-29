@@ -1,0 +1,8 @@
+{% extends "erp/base.html" %}
+{% block title %}Salary slip{% endblock %}{% block heading %}Salary slip{% endblock %}
+{% block erp %}
+<div class="panel"><h2>Salary slip · {{ s.month|date:"F Y" }}</h2><p>{{ s.employee }}</p>
+<dl class="totals"><dt>Basic</dt><dd>₹{{ s.basic }}</dd><dt>Allowances</dt><dd>₹{{ s.allowances }}</dd><dt>Overtime</dt><dd>₹{{ s.overtime_pay }}</dd><dt>Deductions</dt><dd>−₹{{ s.deductions }}</dd><dt>Absence / before joining</dt><dd>−₹{{ s.absent_deduction }}</dd><dt><b>Net pay</b></dt><dd><b>₹{{ s.net }}</b></dd></dl>
+{% if s.paid_on %}<p>Paid on {{ s.paid_on }} by {{ s.method }} {{ s.reference }}</p>{% else %}<form method="post">{% csrf_token %}<select name="method"><option>Cash</option><option>UPI</option><option>Bank transfer</option></select><input name="reference" placeholder="Reference"><button class="btn">Record payment</button></form>{% endif %}
+<button class="btn" onclick="window.print()">Print / Save PDF</button></div>
+{% endblock %}

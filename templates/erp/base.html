@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/erp.css' %}">
+{% endblock %}
+{% block content %}
+<div class="erp">
+  {% block erp %}{% endblock %}
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dashboard{% endblock %} | Tharun ERP</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+</head>
+<body class="app-body">
+  <aside class="sidebar">
+    <a class="side-brand" href="{% url 'dashboard:home' %}"><span class="brand-mark small">TR</span><span>THARUN <b>ERP</b></span></a>
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="erp-navigation" onclick="toggleErpNavigation(this)">☰ <span>Menu</span></button>
+    <nav class="sidebar-nav" id="erp-navigation">{% with ns=request.resolver_match.namespace role=request.user.role %}
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-link{% if ns == "dashboard" %} active{% endif %}" href="{% url 'dashboard:home' %}"><span>▦</span> Dashboard</a>
+      <div class="side-label">MODULES</div>
+      {% if role == "ADMIN" or request.user.is_superuser %}
+      <a class="nav-link{% if ns == "menu" %} active{% endif %}" href="{% url 'menu:list' %}"><span>☷</span> Menu</a>
+      <a class="nav-link{% if ns == "tables" %} active{% endif %}" href="{% url 'tables:list' %}"><span>▤</span> Tables</a>
+      <a class="nav-link{% if ns == "bookings" %} active{% endif %}" href="{% url 'bookings:list' %}"><span>◷</span> Bookings</a>
+      <a class="nav-link{% if ns == "orders" %} active{% endif %}" href="{% url 'orders:list' %}"><span>▣</span> Orders</a>
+      <a class="nav-link{% if ns == "kitchen" %} active{% endif %}" href="{% url 'kitchen:board' %}"><span>♨</span> Kitchen KOT</a>
+      <a class="nav-link{% if ns == "billing" %} active{% endif %}" href="{% url 'billing:list' %}"><span>₹</span> Billing</a>
+      <a class="nav-link{% if ns == "inventory" %} active{% endif %}" href="{% url 'inventory:list' %}"><span>▥</span> Inventory</a>
+      <a class="nav-link{% if ns == "suppliers" %} active{% endif %}" href="{% url 'suppliers:list' %}"><span>⛟</span> Suppliers</a>
+      <a class="nav-link" href="{% url 'bo:purchases' %}"><span>⇩</span> Purchases</a>
+      <a class="nav-link" href="{% url 'bo:waste' %}"><span>♻</span> Waste</a>
+      <a class="nav-link" href="{% url 'bo:employees' %}"><span>☺</span> Employees</a>
+      <a class="nav-link" href="{% url 'bo:attendance' %}"><span>✓</span> Attendance</a>
+      <a class="nav-link" href="{% url 'bo:payroll' %}"><span>₹</span> Salary Management</a>
+      <a class="nav-link" href="{% url 'bo:reports' %}"><span>▧</span> Reports</a>
+      {% elif role == "WAITER" %}
+      <a class="nav-link" href="{% url 'menu:list' %}"><span>☷</span> Menu</a>
+      <a class="nav-link" href="{% url 'tables:list' %}"><span>▤</span> Tables</a>
+      <a class="nav-link" href="{% url 'bookings:list' %}"><span>◷</span> Bookings</a>
+      <a class="nav-link" href="{% url 'orders:list' %}"><span>▣</span> Orders</a>
+      {% elif role == "CASHIER" %}
+      <a class="nav-link" href="{% url 'tables:list' %}"><span>▤</span> Tables</a>
+      <a class="nav-link" href="{% url 'bookings:list' %}"><span>◷</span> Bookings</a>
+      <a class="nav-link" href="{% url 'orders:list' %}"><span>▣</span> Orders</a>
+      <a class="nav-link" href="{% url 'billing:list' %}"><span>₹</span> Billing</a>
+      <a class="nav-link" href="{% url 'menu:list' %}"><span>☷</span> Menu</a>
+      {% elif role == "KITCHEN" %}
+      <a class="nav-link{% if ns == "kitchen" %} active{% endif %}" href="{% url 'kitchen:board' %}"><span>♨</span> Kitchen KOT</a>
+      {% elif role == "INVENTORY" %}
+      <a class="nav-link" href="{% url 'inventory:list' %}"><span>▥</span> Inventory</a>
+      <a class="nav-link" href="{% url 'suppliers:list' %}"><span>⛟</span> Suppliers</a>
+      <a class="nav-link" href="{% url 'bo:purchases' %}"><span>⇩</span> Purchases</a>
+      <a class="nav-link" href="{% url 'bo:waste' %}"><span>♻</span> Waste</a>
+      <a class="nav-link" href="{% url 'bo:reports' %}"><span>▧</span> Reports</a>
+      {% elif role == "HR" %}
+      <a class="nav-link" href="{% url 'bo:employees' %}"><span>☺</span> Employees</a>
+      <a class="nav-link" href="{% url 'bo:attendance' %}"><span>✓</span> Attendance</a>
+      <a class="nav-link" href="{% url 'bo:payroll' %}"><span>₹</span> Salary Management</a>
+      <a class="nav-link" href="{% url 'bo:reports' %}"><span>▧</span> Reports</a>
+      {% endif %}
+      {% if role == "ADMIN" or request.user.is_superuser %}<div class="side-label">ADMINISTRATION</div><a class="nav-link" href="/admin/"><span>⚙</span> Manage Users</a>{% endif %}
+      {% endwith %}</nav>
+    <div class="sidebar-bottom">
+      <div class="user-mini"><div class="avatar">{{ request.user.username|first|upper }}</div><div><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><small>{{ request.user.role_label }}</small></div></div>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="logout-button" type="submit">↪ Sign out</button></form>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="eyebrow">RESTAURANT MANAGEMENT</p><h1>{% block heading %}Dashboard{% endblock %}</h1></div>
+      <div class="top-user"><a href="{% url 'dashboard:home' %}" class="visit-site-link">Visit site</a><span class="status-dot"></span> {{ request.user.role_label }} <div class="avatar">{{ request.user.username|first|upper }}</div></div>
+    </header>
+    {% for m in messages %}<p class="flash {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+    <footer class="page-footer">THARUN RESTAURANT ERP <span>·</span> 15 MODULES</footer>
+  </main>
+  <script>
+    function toggleErpNavigation(button) {
+      const nav = document.getElementById('erp-navigation');
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('is-open', !expanded);
+    }
+  </script>
+</body>
+</html>

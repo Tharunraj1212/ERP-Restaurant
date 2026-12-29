@@ -1,0 +1,11 @@
+{% extends "erp/base.html" %}
+{% block title %}Recipes{% endblock %}
+{% block heading %}Recipes{% endblock %}
+{% block erp %}
+<p>Quantities used per portion. Stock is deducted when the kitchen starts preparing.</p><p class="actions"><a class="btn" href="{% url 'inventory:recipe_add' %}">Add ingredient</a><a class="btn" href="{% url 'inventory:list' %}">Inventory</a></p><form class="filters"><input name="q" value="{{ q }}" placeholder="Search menu item" aria-label="Search menu item"><button class="btn">Search</button></form><div class="scroll"><table class="cards">
+<thead><tr><th>Menu item</th><th>Ingredient</th><th>Per portion</th><th>Actions</th></tr></thead><tbody>
+{% for r in page %}<tr><td data-label="Menu item"><span>{{ r.menu_item }}</span></td><td data-label="Ingredient"><span>{{ r.item.name }}</span></td><td data-label="Per portion"><span>{{ r.quantity }} {{ r.item.unit }}</span></td><td data-label="Actions"><span><a href="{% url 'inventory:recipe_edit' r.pk %}">Edit</a> · <a href="{% url 'inventory:recipe_delete' r.pk %}">Delete</a></span></td></tr>
+{% empty %}<tr><td colspan="4">No recipes yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "erp/pager.html" %}
+{% endblock %}

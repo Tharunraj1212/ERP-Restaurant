@@ -1,0 +1,6 @@
+{% extends "billing/print_base.html" %}
+{% block title %}{{ bill.number }}{% endblock %}
+{% block body %}<h2>Invoice {{ bill.number }}</h2><p>{{ bill.created_at|date:"d M Y, H:i" }}<br>Order {{ bill.order.order_number }} · {% if bill.order.table %}Table {{ bill.order.table.number }}{% else %}Takeaway{% endif %}<br>Customer: {{ bill.order.customer_name|default:"Walk-in" }}</p>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>{% for i in bill.order.items.all %}<tr><td class="wrap">{{ i.item_name }}</td><td>{{ i.quantity }}</td><td>{{ i.unit_price }}</td><td>{{ i.line_total|floatformat:2 }}</td></tr>{% endfor %}</tbody></table></div>
+<dl class="totals"><dt>Subtotal</dt><dd>₹{{ bill.subtotal }}</dd><dt>Discount</dt><dd>- ₹{{ bill.discount }}</dd><dt>Tax ({{ bill.tax_percent }}%)</dt><dd>₹{{ bill.tax }}</dd><dt><b>Total</b></dt><dd><b>₹{{ bill.total }}</b></dd><dt>Paid</dt><dd>₹{{ bill.paid }}</dd><dt>Balance</dt><dd>₹{{ bill.balance }}</dd></dl>
+<p>{{ bill.get_status_display }}. Thank you!</p>{% endblock %}

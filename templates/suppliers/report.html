@@ -1,0 +1,10 @@
+{% extends "erp/base.html" %}
+{% block title %}Supplier report{% endblock %}
+{% block heading %}Supplier report{% endblock %}
+{% block erp %}
+<form class="filters"><label>From <input type="date" name="from" value="{{ start|date:'Y-m-d' }}"></label><label>To <input type="date" name="to" value="{{ end|date:'Y-m-d' }}"></label><button class="btn">Show</button></form><div class="scroll"><table class="cards">
+<thead><tr><th>Supplier</th><th>Purchases</th><th>Bought</th><th>Paid</th><th>Due</th></tr></thead><tbody>
+{% for r in rows %}<tr><td data-label="Supplier"><span><a href="{% url 'suppliers:detail' r.supplier_id %}">{{ r.supplier__name }}</a></span></td><td data-label="Purchases"><span>{{ r.count }}</span></td><td data-label="Bought"><span>₹{{ r.bought|floatformat:2 }}</span></td><td data-label="Paid"><span>₹{{ r.settled|floatformat:2 }}</span></td><td data-label="Due"><span>₹{{ r.due|floatformat:2 }}</span></td></tr>
+{% empty %}<tr><td colspan="5">No purchases in this period.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

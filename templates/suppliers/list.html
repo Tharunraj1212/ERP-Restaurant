@@ -1,0 +1,11 @@
+{% extends "erp/base.html" %}
+{% block title %}Suppliers{% endblock %}
+{% block heading %}Suppliers{% endblock %}
+{% block erp %}
+<p class="actions"><a class="btn" href="{% url 'suppliers:add' %}">Add supplier</a><a class="btn" href="{% url 'suppliers:purchase_add' %}">Record purchase</a><a class="btn" href="{% url 'suppliers:report' %}">Report</a></p><form class="filters"><input name="q" value="{{ q }}" placeholder="Name, phone or product" aria-label="Name, phone or product"><button class="btn">Search</button></form><div class="scroll"><table class="cards">
+<thead><tr><th>Supplier</th><th>Contact</th><th>Products</th><th>Actions</th></tr></thead><tbody>
+{% for s in page %}<tr><td data-label="Supplier"><span><a href="{% url 'suppliers:detail' s.pk %}">{{ s.name }}</a>{% if not s.is_active %} (inactive){% endif %}</span></td><td data-label="Contact"><span>{{ s.phone }}</span></td><td data-label="Products"><span>{{ s.products|default:"-"|truncatechars:60 }}</span></td><td data-label="Actions"><span><a href="{% url 'suppliers:edit' s.pk %}">Edit</a>{% if request.user.role == "ADMIN" %} · <a href="{% url 'suppliers:delete' s.pk %}">Delete</a>{% endif %}</span></td></tr>
+{% empty %}<tr><td colspan="4">No suppliers found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "erp/pager.html" %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "erp/base.html" %}
+{% block title %}Leave request{% endblock %}{% block heading %}Leave request{% endblock %}
+{% block erp %}
+<div class="panel"><p>{{ x.employee }}<br>{{ x.start }} to {{ x.end }}<br>{{ x.reason }}<br>{{ x.get_status_display }}</p>
+{% if x.status == "pending" %}<form method="post">{% csrf_token %}<button class="btn" name="status" value="approved">Approve</button> <button class="btn danger" name="status" value="rejected">Reject</button></form>{% endif %}
+<a href="{% url 'bo:leaves' %}">Back</a></div>
+{% endblock %}

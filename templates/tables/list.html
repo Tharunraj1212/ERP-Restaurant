@@ -1,0 +1,20 @@
+{% extends "erp/base.html" %}
+{% block title %}Table Management{% endblock %}
+{% block heading %}Table Management{% endblock %}
+{% block erp %}
+<h1>Tables</h1>
+{% if admin %}<p><a class="btn" href="{% url 'tables:add' %}">Add table</a></p>{% endif %}
+<div class="chips"><span>Total: <b>{{ tables|length }}</b></span>
+{% for key, label, n in counts %}<span class="s-{{ key }}">{{ label }}: <b>{{ n }}</b></span>{% endfor %}</div>
+<div class="grid">
+{% for t in tables %}
+  <article class="card s-{{ t.status }}">
+    <h3>Table {{ t.number }}</h3>
+    <p>{{ t.capacity }} seats, {{ t.get_location_display }}</p>
+    <strong>{{ t.get_status_display }}</strong>
+    {% if can_clean and t.status == "cleaning" %}<form method="post" action="{% url 'tables:clean' t.pk %}">{% csrf_token %}<button class="btn">Mark clean</button></form>{% endif %}
+    {% if admin %}<p><a href="{% url 'tables:edit' t.pk %}">Edit</a> <a href="{% url 'tables:delete' t.pk %}">Delete</a></p>{% endif %}
+  </article>
+{% empty %}<p>No tables yet.</p>{% endfor %}
+</div>
+{% endblock %}

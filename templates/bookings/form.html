@@ -1,0 +1,34 @@
+{% extends "erp/base.html" %}
+{% block title %}Booking{% endblock %}
+{% block heading %}Booking Details{% endblock %}
+{% block erp %}
+<h1>{% if booking %}{{ booking.reference }}{% else %}New booking{% endif %}</h1>
+<form method="post" class="panel">{% csrf_token %}
+  {{ form.as_p }}
+  <p id="hint" role="status"></p>
+  <button class="btn">Save</button> <a href="{% url 'bookings:list' %}">Cancel</a>
+</form>
+<script>
+(function () {
+  const $ = id => document.getElementById("id_" + id);
+  let latest = 0;
+  async function refresh() {
+    const p = new URLSearchParams({exclude: "{{ booking.pk|default:'' }}"});
+    for (const f of ["date", "time", "guests", "duration"]) {
+      if (!$(f).value) return;
+      p.set(f, $(f).value);
+    }
+    const mine = ++latest;
+    const res = await fetch("{% url 'bookings:availability' %}?" + p);
+    if (!res.ok || mine !== latest) return;
+    const {tables} = await res.json();
+    const chosen = $("table").value;
+    $("table").replaceChildren(new Option("Unassigned", ""), ...tables.map(t => new Option(t.label, t.id)));
+    $("table").value = tables.some(t => String(t.id) === chosen) ? chosen : "";
+    document.getElementById("hint").textContent = tables.length + " table(s) free for this slot.";
+  }
+  ["date", "time", "guests", "duration"].forEach(f => $(f).addEventListener("change", refresh));
+  refresh();
+})();
+</script>
+{% endblock %}

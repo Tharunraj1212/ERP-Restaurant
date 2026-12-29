@@ -1,0 +1,36 @@
+{% extends "erp/base.html" %}
+{% block title %}Menu Management{% endblock %}
+{% block heading %}Menu Management{% endblock %}
+{% block erp %}
+<h1>Menu</h1>
+{% if admin %}<p><a class="btn" href="{% url 'menu:item_add' %}">Add item</a> <a class="btn" href="{% url 'menu:cat_add' %}">Add category</a></p>
+<div class="chips">{% for c in categories %}<span>{{ c }} <a href="{% url 'menu:cat_edit' c.pk %}">Edit</a> <a href="{% url 'menu:cat_delete' c.pk %}">Delete</a></span>{% endfor %}</div>{% endif %}
+<form class="filters">
+  <input name="q" value="{{ q }}" placeholder="Search items">
+  <select name="category"><option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c.pk }}" {% if cat == c.pk|stringformat:"d" %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <select name="food_type">
+    <option value="">Veg + Non-Veg</option>
+    <option value="veg" {% if food_type == "veg" %}selected{% endif %}>Veg only</option>
+    <option value="nonveg" {% if food_type == "nonveg" %}selected{% endif %}>Non-Veg only</option>
+  </select>
+  {% if admin %}<label><input type="checkbox" name="show_unavailable" value="1" {% if show_unavailable %}checked{% endif %}> Include unavailable</label>{% endif %}
+  <button class="btn">Apply filters</button>
+</form>
+<div class="grid">
+{% for i in page %}
+  <article class="card">
+    <h3><span class="dot {{ i.food_type }}"></span> {{ i.name }}</h3>
+    <p>{{ i.category }}, {{ i.get_food_type_display }}</p>
+    <p>{{ i.description }}</p>
+    <strong>₹{{ i.price }}</strong>
+    <p>{% if i.is_available %}Available{% else %}Unavailable{% endif %}</p>
+    {% if admin %}<a href="{% url 'menu:item_edit' i.pk %}">Edit</a> <a href="{% url 'menu:item_delete' i.pk %}">Delete</a>{% endif %}
+  </article>
+{% empty %}<p>No items match.</p>{% endfor %}
+</div>
+<p>{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&q={{ q|urlencode }}&category={{ cat|urlencode }}&food_type={{ food_type|urlencode }}{% if show_unavailable %}&show_unavailable=1{% endif %}">Previous</a>{% endif %}
+Page {{ page.number }} of {{ page.paginator.num_pages }}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}&q={{ q|urlencode }}&category={{ cat|urlencode }}&food_type={{ food_type|urlencode }}{% if show_unavailable %}&show_unavailable=1{% endif %}">Next</a>{% endif %}</p>
+{% endblock %}

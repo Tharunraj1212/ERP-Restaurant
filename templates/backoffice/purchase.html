@@ -1,0 +1,9 @@
+{% extends "erp/base.html" %}
+{% block title %}Purchase order{% endblock %}{% block heading %}Purchase order{% endblock %}
+{% block erp %}
+<div class="panel"><h2>{{ p.number }} · {{ p.get_status_display }}</h2>
+<p>Supplier: {{ p.supplier }}<br>Item: {{ p.item }}<br>Quantity: {{ p.quantity }} at ₹{{ p.unit_cost }}<br>Total: ₹{{ p.total }}<br>Requested by: {{ p.requested_by }}<br>{{ p.note }}</p>
+{% for a in buttons %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="{{ a }}">{% if a == "receive" %}<input name="invoice_no" placeholder="Supplier invoice number">{% endif %}<button class="btn">{{ a|title }}</button></form>{% endfor %}
+{% if p.purchase_id %}<p><a href="{% url 'suppliers:purchase' p.purchase_id %}">Supplier payment</a></p>{% endif %}
+<a href="{% url 'bo:purchases' %}">Back</a></div>
+{% endblock %}

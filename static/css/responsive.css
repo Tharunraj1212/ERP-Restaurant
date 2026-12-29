@@ -1,0 +1,31 @@
+/* Modules 8-10 and shared mobile fixes. Loaded last. */
+.main-content{min-width:0}
+.flash{padding:11px 13px;border-radius:8px;border-left:4px solid #238a4b;background:#fff;margin:14px 0 0}
+.flash.error{border-color:#b42318}.flash.warning{border-color:#d68a00}.flash.info{border-color:#5b6ee1}
+.erp .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.erp .wrap,.erp td.wrap{white-space:normal;overflow-wrap:anywhere}
+.erp .status-pill.low{background:#fdecea;color:#b42318}
+.totals{display:grid;grid-template-columns:1fr auto;gap:6px 20px;max-width:360px}
+.totals dd{margin:0;text-align:right}
+a.stat-card strong.big{font-size:22px;margin-top:4px}
+.stat-card p{margin-top:0}
+.content-card li{margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:700px){
+  input,select,textarea{font-size:16px!important}
+  .erp{padding:12px 0}
+  .erp input:not([type=checkbox]),.erp select,.erp textarea,.erp .btn,.mobile-nav-toggle{min-height:44px}
+  .erp input,.erp select,.erp textarea{max-width:100%;min-width:0}
+  .erp .filters>*{flex:1 1 100%}
+  .erp .panel{max-width:100%}
+  .erp h1{font-size:20px;overflow-wrap:anywhere}
+  .erp table.cards thead{display:none}
+  .erp table.cards,.erp table.cards tbody,.erp table.cards tr,.erp table.cards td{display:block;width:100%}
+  .erp table.cards tr{background:#fff;border:1px solid #dfe5e1;border-radius:10px;margin-bottom:10px;padding:4px 10px}
+  .erp table.cards td{display:flex;justify-content:space-between;gap:12px;white-space:normal;text-align:right;overflow-wrap:anywhere;border-bottom:1px solid #eef0ee}
+  .erp table.cards td>span{min-width:0}
+  .erp table.cards td[data-label]::before{content:attr(data-label);font-weight:600;text-align:left;color:#68757c}
+  .erp table.cards a{display:inline-block;padding:4px 0}
+}
+.erp a.btn,.erp button.btn{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:700px){.erp table.cards td[data-label]::before{flex:0 0 auto}}
+@media print{.sidebar,.topbar,.filters,.page-footer,.erp .btn,.erp form{display:none!important}.main-content{margin:0!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

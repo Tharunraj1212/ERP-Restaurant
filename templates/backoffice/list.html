@@ -1,0 +1,9 @@
+{% extends "erp/base.html" %}
+{% block title %}{{ title }}{% endblock %}{% block heading %}{{ title }}{% endblock %}
+{% block erp %}
+<p class="actions">{% for label, url in links %}<a class="btn" href="{{ url }}">{{ label }}</a>{% endfor %}</p>
+{% if search %}<form class="filters"><input name="q" value="{{ q }}" placeholder="{{ search }}"><button class="btn">Search</button></form>{% endif %}
+<div style="overflow-x:auto"><table><thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for cells, url in rows %}<tr>{% for c in cells %}<td>{{ c }}</td>{% endfor %}<td>{% if url %}<a href="{{ url }}">Open</a>{% endif %}</td></tr>{% empty %}<tr><td>No records yet.</td></tr>{% endfor %}
+</tbody></table></div>{% include "erp/pager.html" %}
+{% endblock %}

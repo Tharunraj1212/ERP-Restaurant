@@ -1,0 +1,11 @@
+{% extends "erp/base.html" %}
+{% block title %}Purchase{% endblock %}
+{% block heading %}Purchase{% endblock %}
+{% block erp %}
+<h1>{{ p.supplier.name }}</h1><p>{{ p.date|date:"d M Y" }} · {{ p.quantity }} {{ p.item }} · invoice {{ p.invoice_no|default:"-" }}</p><p>Cost ₹{{ p.total_cost }} · Paid ₹{{ p.paid }} · Balance ₹{{ p.balance }} <span class="status-pill">{{ p.payment_status }}</span></p>
+{% if p.balance > 0 %}<form method="post" class="panel">{% csrf_token %}{{ form.as_p }}<button class="btn">Record payment</button></form>{% endif %}<h2>Payments</h2><div class="scroll"><table class="cards">
+<thead><tr><th>When</th><th>Method</th><th>Reference</th><th>Amount</th></tr></thead><tbody>
+{% for x in p.payments.all %}<tr><td data-label="When"><span>{{ x.created_at|date:"d M Y, H:i" }}</span></td><td data-label="Method"><span>{{ x.get_method_display }}</span></td><td data-label="Reference"><span>{{ x.reference|default:"-" }}</span></td><td data-label="Amount"><span>₹{{ x.amount }}</span></td></tr>
+{% empty %}<tr><td colspan="4">No payments yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,39 @@
+.env
+.env.*
+!.env.example
+!.env.sample
+*.py[cod]
+__pycache__/
+*.sqlite
+*.sqlite3
+*.db
+.venv/
+venv/
+env/
+.vscode/
+staticfiles/
+media/
+
+# Local tooling and runtime output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+*.log
+
+# Database exports and backups
+*.sql
+*.sql.gz
+*.dump
+*.backup
+*.bak
+
+# Local secrets and credentials
+.secrets/
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx

@@ -1,0 +1,1 @@
+This merged project uses the custom accounts.User model from Module 1. On a fresh database, run makemigrations for accounts as well as menu, tables and bookings before migrate.

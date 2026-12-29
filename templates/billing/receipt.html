@@ -1,0 +1,4 @@
+{% extends "billing/print_base.html" %}
+{% block title %}{{ payment.number }}{% endblock %}
+{% block body %}<h2>Receipt {{ payment.number }}</h2><p>{{ payment.created_at|date:"d M Y, H:i" }}</p>
+<dl class="totals"><dt>Invoice</dt><dd>{{ bill.number }}</dd><dt>Order</dt><dd>{{ bill.order.order_number }}</dd><dt>Method</dt><dd>{{ payment.get_method_display }}</dd><dt>Reference</dt><dd>{{ payment.reference|default:"-" }}</dd><dt><b>Amount received</b></dt><dd><b>₹{{ payment.amount }}</b></dd><dt>Received by</dt><dd>{{ payment.received_by.get_full_name|default:payment.received_by.username }}</dd></dl>{% endblock %}

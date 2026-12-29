@@ -1,0 +1,13 @@
+{% extends "erp/base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block heading %}Inventory{% endblock %}
+{% block erp %}
+<p class="actions"><a class="btn" href="{% url 'inventory:add' %}">Add item</a><a class="btn" href="{% url 'inventory:recipes' %}">Recipes</a></p>
+{% if low %}<p class="flash warning">{{ low }} item(s) at or below minimum stock.</p>{% endif %}
+<form class="filters"><input name="q" value="{{ q }}" placeholder="Search items" aria-label="Search items"><select name="show" aria-label="Filter"><option value="">Active</option><option value="low" {% if show == "low" %}selected{% endif %}>Low stock</option><option value="archived" {% if show == "archived" %}selected{% endif %}>Inactive</option></select><button class="btn">Search</button></form><div class="scroll"><table class="cards">
+<thead><tr><th>Item</th><th>Stock</th><th>Minimum</th><th>Suppliers</th><th>Actions</th></tr></thead><tbody>
+{% for i in page %}<tr><td data-label="Item"><span><a href="{% url 'inventory:detail' i.pk %}">{{ i.name }}</a></span></td><td data-label="Stock"><span>{{ i.quantity }} {{ i.unit }}{% if i.is_low %} <b class="status-pill low">Low</b>{% endif %}</span></td><td data-label="Minimum"><span>{{ i.minimum }}</span></td><td data-label="Suppliers"><span>{{ i.suppliers.all|join:", "|default:"-" }}</span></td><td data-label="Actions"><span><a href="{% url 'inventory:edit' i.pk %}">Edit</a> · <a href="{% url 'inventory:delete' i.pk %}">Delete</a></span></td></tr>
+{% empty %}<tr><td colspan="5">No items found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "erp/pager.html" %}
+{% endblock %}

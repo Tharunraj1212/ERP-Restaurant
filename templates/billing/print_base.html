@@ -1,0 +1,5 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %}</title><link rel="stylesheet" href="{% static 'css/print.css' %}"></head>
+<body><main><h1>Tharun Restaurant</h1>{% block body %}{% endblock %}
+<p class="noprint"><button onclick="window.print()">Print / Save as PDF</button> <a href="{% url 'billing:detail' bill.pk %}">Back to bill</a></p></main></body></html>

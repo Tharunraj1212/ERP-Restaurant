@@ -1,0 +1,12 @@
+{% extends "erp/base.html" %}
+{% block title %}Stock item{% endblock %}
+{% block heading %}Stock item{% endblock %}
+{% block erp %}
+<h1>{{ item.name }}</h1><p>In stock: <b>{{ item.quantity }} {{ item.unit }}</b> (minimum {{ item.minimum }}) {% if item.is_low %}<span class="status-pill low">Low</span>{% endif %}</p>
+<h2>Add or use stock</h2><form method="post" class="panel">{% csrf_token %}{{ form.as_p }}<button class="btn">Record</button></form><h2>History</h2><div class="scroll"><table class="cards">
+<thead><tr><th>When</th><th>Type</th><th>Change</th><th>Balance</th><th>By</th><th>Note</th></tr></thead><tbody>
+{% for h in page %}<tr><td data-label="When"><span>{{ h.created_at|date:"d M, H:i" }}</span></td><td data-label="Type"><span>{{ h.get_kind_display }}</span></td><td data-label="Change"><span>{{ h.change }}</span></td><td data-label="Balance"><span>{{ h.balance }}</span></td><td data-label="By"><span>{{ h.user.username }}</span></td><td data-label="Note"><span>{{ h.note|default:"-" }}</span></td></tr>
+{% empty %}<tr><td colspan="6">No movements yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% include "erp/pager.html" %}
+{% endblock %}

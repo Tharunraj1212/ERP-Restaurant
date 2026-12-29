@@ -1,0 +1,8 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Dashboard{% endblock %}{% block heading %}{{ request.user.role_label }} Dashboard{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><h2>Welcome, {{ request.user.first_name|default:request.user.username }}.</h2><p>Today at a glance.</p></div></div>
+<div class="stats-grid">{% for c in cards %}<a class="stat-card" href="{{ c.url }}"><p>{{ c.label }}</p><strong class="big">{{ c.value }}</strong><small>{{ c.note }}</small></a>{% endfor %}</div>
+{% if chart %}<section class="content-card"><h3>Collections, last 7 days</h3>{% for d, s, w in chart %}<div>{{ d|date:"D d M" }}: ₹{{ s }}<div style="background:#1f6f50;height:8px;width:{{ w }}%"></div></div>{% endfor %}</section>{% endif %}
+{% if low_items %}<section class="content-card"><h3>Low-stock alerts</h3><ul>{% for i in low_items %}<li><a href="{% url 'inventory:detail' i.pk %}">{{ i.name }}</a>: {{ i.quantity }} {{ i.unit }} (minimum {{ i.minimum }})</li>{% endfor %}</ul></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "erp/base.html" %}
+{% block title %}Employee profile{% endblock %}{% block heading %}Employee profile{% endblock %}
+{% block erp %}
+<div class="panel"><h2>{{ e.code }} · {{ e.name }}</h2>
+<p>{{ e.designation }}, {{ e.department }} ({{ e.get_status_display }})<br>Joined: {{ e.joined }}<br>Born: {{ e.date_of_birth|default:"-" }}<br>Phone: {{ e.phone }}<br>Email: {{ e.email|default:"-" }}<br>{{ e.address }}</p>
+<p>Basic ₹{{ e.basic }} · Allowances ₹{{ e.allowances }} · Deductions ₹{{ e.deductions }} · Overtime ₹{{ e.overtime_rate }}/h</p>
+<a class="btn" href="{% url 'bo:employee_edit' e.pk %}">Edit</a>
+<ul>{% for s in salaries %}<li><a href="{% url 'bo:slip' s.pk %}">{{ s.month|date:"F Y" }}: ₹{{ s.net }}</a></li>{% endfor %}</ul></div>
+{% endblock %}
